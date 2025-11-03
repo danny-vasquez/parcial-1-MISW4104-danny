@@ -10,13 +10,21 @@ import { VehiculoService } from '../vehiculo.service';
 export class VehiculoListComponent implements OnInit {
 
   vehiculos: Vehiculo[] = [];
+  cantidadVehiculos: { [marca: string]: number } = {};
 
   constructor(private vehiculoService: VehiculoService) { }
 
   ngOnInit() {
     this.vehiculoService.getVehiculos().subscribe(data => {
       this.vehiculos = data;
+      
+      this.cantidadVehiculos = this.vehiculos.reduce((acc, vehiculo) => {
+        acc[vehiculo.marca] = (acc[vehiculo.marca] || 0) + 1;
+        return acc;
+      }, {} as { [marca: string]: number });
     });
+
+    
   }
 
 }

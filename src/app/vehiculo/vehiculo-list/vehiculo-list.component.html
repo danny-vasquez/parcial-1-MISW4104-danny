@@ -17,4 +17,8 @@
       </tr>
     </tbody>
   </table>
+
+  <div *ngFor="let marca of cantidadVehiculos | keyvalue">
+    <p>Total {{ marca.key }}: {{ marca.value }}</p>
+  </div>
 </div>

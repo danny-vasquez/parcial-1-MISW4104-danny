@@ -22,7 +22,7 @@ describe('VehiculoListComponent', () => {
     kilometraje: faker.number.int({ min: 1000, max: 100000 }),
     color: faker.color.human(),
     referencia: faker.vehicle.type(),
-    imagen: faker.image.urlLoremFlickr({ category: 'car' })
+    imagen: faker.image.url()
   }));
 
 
@@ -53,7 +53,7 @@ describe('VehiculoListComponent', () => {
     const tableRows = fixture.debugElement.queryAll(By.css('table tr'));
     const passed = tableRows.length === 4;
 
-    console.log('se crea correctamente');
+    console.log('se crea correctamente la tabla');
     expect(passed).toBeTrue();
   });
 });
